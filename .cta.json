@@ -1,0 +1,21 @@
+{
+  "projectName": "internmaxxer",
+  "mode": "file-router",
+  "typescript": true,
+  "tailwind": true,
+  "packageManager": "pnpm",
+  "addOnOptions": {},
+  "git": true,
+  "version": 1,
+  "framework": "react-cra",
+  "chosenAddOns": [
+    "biome",
+    "netlify",
+    "workos",
+    "convex",
+    "mcp",
+    "sentry",
+    "shadcn",
+    "start"
+  ]
+}
