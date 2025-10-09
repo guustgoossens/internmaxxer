@@ -1,0 +1,39 @@
+# fly.toml app configuration file generated for convex-backend-internmaxxer on 2025-10-09T14:30:58+02:00
+#
+# See https://fly.io/docs/reference/configuration/ for information about how to use this file.
+#
+
+app = 'convex-backend-internmaxxer'
+primary_region = 'cdg'
+
+[build]
+  image = 'ghcr.io/get-convex/convex-backend:latest'
+
+[env]
+  TMPDIR = '/convex/data/tmp'
+  CONVEX_CLOUD_ORIGIN= 'https://convex-backend-internmaxxer.fly.dev'
+  CONVEX_SITE_ORIGIN='https://convex-backend-internmaxxer.fly.dev/http'
+
+
+[[mounts]]
+  source = 'convex_data'
+  destination = '/convex/data'
+
+[http_service]
+  internal_port = 3210
+  force_https = true
+  auto_stop_machines = 'stop'
+  auto_start_machines = true
+  min_machines_running = 1
+  processes = ['app']
+
+  [[http_service.checks]]
+    interval = '5s'
+    timeout = '30s'
+    grace_period = '5s'
+    method = 'GET'
+    path = '/version'
+    protocol = 'http'
+
+[[vm]]
+  size = 'shared-cpu-4x'
