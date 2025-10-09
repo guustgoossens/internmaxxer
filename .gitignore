@@ -13,4 +13,3 @@ todos.json
 
 # Local Netlify folder
 .netlify
-.env.prod
